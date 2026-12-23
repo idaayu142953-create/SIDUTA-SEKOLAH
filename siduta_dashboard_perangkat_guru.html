@@ -5,53 +5,357 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0b2d55">
 <title>SIDUTA | Dashboard Perangkat Guru</title>
+
 <style>
-:root{--navy:#0b2d55;--blue:#174d83;--yellow:#ffc928;--ink:#142b49;--muted:#60738b;--bg:#f3f7fc;--line:#dce6f1}
-*{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--ink);background:var(--bg)}
-header{background:var(--navy);color:#fff;padding:17px 22px;box-shadow:0 4px 18px #0b2d5520}
-.header-inner,main{max-width:1050px;margin:auto}.brand{font-weight:800;letter-spacing:.3px}.brand small{display:block;font-size:12px;font-weight:500;opacity:.8;margin-top:5px}
-main{padding:32px 22px 45px}.intro{background:linear-gradient(120deg,#e8f2ff,#fff 72%);border:1px solid #d6e6f8;border-radius:20px;padding:30px;position:relative;overflow:hidden}
-.intro:before{content:"";position:absolute;left:0;top:0;width:7px;height:100%;background:var(--yellow)}
-.eyebrow{font-size:12px;font-weight:800;color:var(--blue);letter-spacing:1.2px;text-transform:uppercase}
-h1{margin:12px 0;color:var(--navy);font-size:clamp(28px,5vw,42px)}.intro p{color:var(--muted);line-height:1.6;margin:0}
-.section-head{margin:30px 0 15px}.section-head h2{margin:0;color:var(--navy);font-size:21px}.section-head p{margin:6px 0;color:var(--muted);font-size:14px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;min-height:118px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;box-shadow:0 5px 16px #183d6510;transition:transform .15s,border-color .15s}
-.card:hover{transform:translateY(-3px);border-color:#9db9d8}.num{width:48px;height:48px;border-radius:14px;background:#e2f1ff;color:var(--blue);display:grid;place-items:center;font-weight:900;font-size:16px;margin:0;border:1px solid #cfe3f8}
-.card h3{margin:0;color:var(--navy);font-size:17px;line-height:1.25}.go{padding-top:2px;color:var(--blue);font-weight:800;font-size:12px}
-.back{display:inline-flex;margin-top:25px;background:var(--navy);color:#fff;border-radius:10px;padding:11px 16px;font-weight:700}
-footer{text-align:center;background:var(--navy);color:#fff;padding:20px;font-size:13px}footer strong{color:var(--yellow)}
-@media(max-width:720px){main{padding:20px 14px 32px}.intro{padding:25px 20px}.grid{grid-template-columns:repeat(2,1fr);gap:11px}.card{padding:17px;min-height:140px}}
-@media(max-width:440px){.grid{grid-template-columns:1fr}}
+:root {
+  --navy: #0b2d55;
+  --blue: #174d83;
+  --yellow: #ffc928;
+  --ink: #142b49;
+  --muted: #60738b;
+  --bg: #f3f7fc;
+  --line: #dce6f1;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, Segoe UI, Arial, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+header {
+  background: var(--navy);
+  color: #fff;
+  padding: 17px 22px;
+  box-shadow: 0 4px 18px #0b2d5520;
+}
+
+.header-inner,
+main {
+  max-width: 1050px;
+  margin: auto;
+}
+
+.brand {
+  font-weight: 800;
+  letter-spacing: .3px;
+}
+
+.brand small {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  opacity: .8;
+  margin-top: 5px;
+}
+
+main {
+  padding: 32px 22px 45px;
+}
+
+.intro {
+  background: linear-gradient(120deg, #e8f2ff, #fff 72%);
+  border: 1px solid #d6e6f8;
+  border-radius: 20px;
+  padding: 30px;
+  position: relative;
+  overflow: hidden;
+}
+
+.intro:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 7px;
+  height: 100%;
+  background: var(--yellow);
+}
+
+.eyebrow {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--blue);
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 12px 0;
+  color: var(--navy);
+  font-size: clamp(28px, 5vw, 42px);
+}
+
+.intro p {
+  color: var(--muted);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.section-head {
+  margin: 30px 0 15px;
+}
+
+.section-head h2 {
+  margin: 0;
+  color: var(--navy);
+  font-size: 21px;
+}
+
+.section-head p {
+  margin: 6px 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 20px;
+  min-height: 140px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
+  box-shadow: 0 5px 16px #183d6510;
+  transition: transform .15s, border-color .15s;
+  text-decoration: none;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  border-color: #9db9d8;
+}
+
+.num {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: #e2f1ff;
+  color: var(--blue);
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  font-size: 25px;
+  margin: 0;
+  border: 1px solid #cfe3f8;
+}
+
+.card h3 {
+  margin: 0;
+  color: var(--navy);
+  font-size: 17px;
+  line-height: 1.25;
+}
+
+.go {
+  padding-top: 2px;
+  color: var(--blue);
+  font-weight: 800;
+  font-size: 12px;
+}
+
+.back {
+  display: inline-flex;
+  margin-top: 25px;
+  background: var(--navy);
+  color: #fff;
+  border-radius: 10px;
+  padding: 11px 16px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.back:hover {
+  background: var(--blue);
+}
+
+footer {
+  text-align: center;
+  background: var(--navy);
+  color: #fff;
+  padding: 20px;
+  font-size: 13px;
+}
+
+footer strong {
+  color: var(--yellow);
+}
+
+@media(max-width:720px) {
+  main {
+    padding: 20px 14px 32px;
+  }
+
+  .intro {
+    padding: 25px 20px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 11px;
+  }
+
+  .card {
+    padding: 17px;
+    min-height: 140px;
+  }
+}
+
+@media(max-width:440px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
 </style>
 </head>
+
 <body>
-<header><div class="header-inner"><div class="brand">SIDUTA | SD NO. 2 TAMAN<small>Sistem Informasi Digital DUTA</small></div></div></header>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      SIDUTA | SD NO. 2 TAMAN
+      <small>Sistem Informasi Digital DUTA</small>
+    </div>
+  </div>
+</header>
+
 <main>
-<section class="intro"><div class="eyebrow">Direktori Perangkat Pembelajaran</div><h1>Dashboard Perangkat Guru</h1><p>Pilih kategori guru untuk membuka perangkat pembelajaran dan administrasi sesuai tugas masing-masing.</p></section>
-<div class="section-head"><h2>Direktori Guru</h2><p>Silakan pilih jenjang kelas atau bidang mata pelajaran.</p></div>
-<div class="grid">
-<a class="card" href="#" data-teacher="kelas1"><div class="num" aria-label="Ikon rumah">🏠</div><h3>GURU KELAS I</h3><div class="go">BUKA →</div></a>
-<a class="card" href="#" data-teacher="kelas2"><div class="num" aria-label="Ikon rumah">🏠</div><h3>GURU KELAS II</h3><div class="go">BUKA →</div></a>
-<a class="card" href="#" data-teacher="kelas3"><div class="num" aria-label="Ikon rumah">🏠</div><h3>GURU KELAS III</h3><div class="go">BUKA →</div></a>
-<a class="card" href="#" data-teacher="kelas4"><div class="num" aria-label="Ikon rumah">🏠</div><h3>GURU KELAS IV</h3><div class="go">BUKA →</div></a>
-<a class="card" href="#" data-teacher="kelas5"><div class="num" aria-label="Ikon rumah">🏠</div><h3>GURU KELAS V</h3><div class="go">BUKA →</div></a>
-<a class="card" href="#" data-teacher="kelas6"><div class="num" aria-label="Ikon rumah">🏠</div><h3>GURU KELAS VI</h3><div class="go">BUKA →</div></a>
-<a class="card" href="#" data-teacher="agama"><div class="num" aria-label="Ikon pura">🛕</div><h3>GURU AGAMA</h3><div class="go">BUKA →</div></a>
-<a class="card" href="#" data-teacher="pjok"><div class="num" aria-label="Ikon berlari">🏃</div><h3>GURU PJOK</h3><div class="go">BUKA →</div></a>
-<a class="card" href="#" data-teacher="bali"><div class="num" aria-label="Ikon bunga jepun">🌺</div><h3>GURU BAHASA BALI</h3><div class="go">BUKA →</div></a>
+
+<section class="intro">
+  <div class="eyebrow">Direktori Perangkat Pembelajaran</div>
+  <h1>Dashboard Perangkat Guru</h1>
+  <p>
+    Pilih kategori guru untuk membuka perangkat pembelajaran
+    dan administrasi sesuai tugas masing-masing.
+  </p>
+</section>
+
+<div class="section-head">
+  <h2>Direktori Guru</h2>
+  <p>Silakan pilih jenjang kelas atau bidang mata pelajaran.</p>
 </div>
-<a class="back" href="https://idaayu142953-create.github.io/SIDUTA-SEKOLAH/">← Kembali ke SIDUTA</a>
+
+<div class="grid">
+
+<a class="card" href="#" data-teacher="kelas1">
+  <div class="num" aria-label="Ikon rumah">🏠</div>
+  <h3>GURU KELAS I</h3>
+  <div class="go">BUKA →</div>
+</a>
+
+<a class="card" href="#" data-teacher="kelas2">
+  <div class="num" aria-label="Ikon rumah">🏠</div>
+  <h3>GURU KELAS II</h3>
+  <div class="go">BUKA →</div>
+</a>
+
+<a class="card" href="#" data-teacher="kelas3">
+  <div class="num" aria-label="Ikon rumah">🏠</div>
+  <h3>GURU KELAS III</h3>
+  <div class="go">BUKA →</div>
+</a>
+
+<a class="card" href="#" data-teacher="kelas4">
+  <div class="num" aria-label="Ikon rumah">🏠</div>
+  <h3>GURU KELAS IV</h3>
+  <div class="go">BUKA →</div>
+</a>
+
+<a class="card" href="#" data-teacher="kelas5">
+  <div class="num" aria-label="Ikon rumah">🏠</div>
+  <h3>GURU KELAS V</h3>
+  <div class="go">BUKA →</div>
+</a>
+
+<a class="card" href="#" data-teacher="kelas6">
+  <div class="num" aria-label="Ikon rumah">🏠</div>
+  <h3>GURU KELAS VI</h3>
+  <div class="go">BUKA →</div>
+</a>
+
+<a class="card" href="#" data-teacher="agama">
+  <div class="num" aria-label="Ikon pura">🛕</div>
+  <h3>GURU AGAMA</h3>
+  <div class="go">BUKA →</div>
+</a>
+
+<a class="card" href="#" data-teacher="pjok">
+  <div class="num" aria-label="Ikon berlari">🏃</div>
+  <h3>GURU PJOK</h3>
+  <div class="go">BUKA →</div>
+</a>
+
+<a class="card" href="#" data-teacher="bali">
+  <div class="num" aria-label="Ikon bunga jepun">🌺</div>
+  <h3>GURU BAHASA BALI</h3>
+  <div class="go">BUKA →</div>
+</a>
+
+</div>
+
+<!-- TOMBOL KEMBALI KE BERANDA SIDUTA -->
+<a class="back"
+   href="https://idaayu142953-create.github.io/SIDUTA-SEKOLAH/">
+   ← Kembali ke SIDUTA
+</a>
+
 </main>
-<footer><strong>SD NO. 2 TAMAN</strong><div style="margin-top:5px">SIDUTA • Pusat akses layanan digital sekolah</div></footer>
+
+<footer>
+  <strong>SD NO. 2 TAMAN</strong>
+  <div style="margin-top:5px">
+    SIDUTA • Pusat akses layanan digital sekolah
+  </div>
+</footer>
+
 <script>
-const labels={kelas1:'Guru Kelas I',kelas2:'Guru Kelas II',kelas3:'Guru Kelas III',kelas4:'Guru Kelas IV',kelas5:'Guru Kelas V',kelas6:'Guru Kelas VI',agama:'Guru Agama',pjok:'Guru PJOK',bali:'Guru Bahasa Bali'};
-document.querySelectorAll('[data-teacher]').forEach(card=>{
-  const key=card.dataset.teacher;
-  const url=localStorage.getItem('siduta_perangkat_'+key)||'';
-  if(url){card.href=url;card.target='_blank';card.rel='noopener noreferrer';}
-  else{card.addEventListener('click',e=>{e.preventDefault();alert('Tautan '+labels[key]+' belum ditambahkan. Silakan masukkan tautan perangkat guru untuk kategori ini pada tahap pengaturan berikutnya.');});}
+const labels = {
+  kelas1: 'Guru Kelas I',
+  kelas2: 'Guru Kelas II',
+  kelas3: 'Guru Kelas III',
+  kelas4: 'Guru Kelas IV',
+  kelas5: 'Guru Kelas V',
+  kelas6: 'Guru Kelas VI',
+  agama: 'Guru Agama',
+  pjok: 'Guru PJOK',
+  bali: 'Guru Bahasa Bali'
+};
+
+document.querySelectorAll('[data-teacher]').forEach(card => {
+  const key = card.dataset.teacher;
+  const url = localStorage.getItem('siduta_perangkat_' + key) || '';
+
+  if (url) {
+    card.href = url;
+    card.target = '_blank';
+    card.rel = 'noopener noreferrer';
+  } else {
+    card.addEventListener('click', e => {
+      e.preventDefault();
+      alert(
+        'Tautan ' + labels[key] +
+        ' belum ditambahkan. Silakan masukkan tautan perangkat guru untuk kategori ini pada tahap pengaturan berikutnya.'
+      );
+    });
+  }
 });
 </script>
+
 </body>
 </html>
