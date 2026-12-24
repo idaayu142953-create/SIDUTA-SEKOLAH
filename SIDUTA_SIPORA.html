@@ -1,170 +1,35 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SIPORA | SD No. 2 Taman</title>
-  <style>
-    :root {
-      --navy: #12345a;
-      --blue: #1d5d9b;
-      --yellow: #f4c542;
-      --pale: #eef5fb;
-      --text: #243447;
-      --muted: #66788a;
-      --white: #ffffff;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
-      color: var(--text);
-      background: linear-gradient(180deg, #eaf3fb 0%, #f8fbff 100%);
-    }
-    header {
-      background: var(--navy);
-      color: var(--white);
-      padding: 22px 18px;
-      border-bottom: 5px solid var(--yellow);
-    }
-    .header-inner {
-      max-width: 1000px;
-      margin: auto;
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-    .logo {
-      width: 68px;
-      height: 68px;
-      border-radius: 50%;
-      background: var(--white);
-      color: var(--navy);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 19px;
-      flex-shrink: 0;
-      border: 3px solid var(--yellow);
-    }
-    header h1 { margin: 0 0 6px; font-size: 28px; letter-spacing: 1px; }
-    header p { margin: 0; color: #e0ebf7; font-size: 15px; }
-    main { max-width: 1000px; margin: 34px auto; padding: 0 18px; }
-    .intro { text-align: center; margin-bottom: 28px; }
-    .intro h2 { color: var(--navy); margin: 0 0 10px; font-size: 25px; }
-    .intro p { max-width: 680px; margin: auto; line-height: 1.6; color: var(--muted); }
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 22px;
-    }
-    .card {
-      background: var(--white);
-      border-radius: 18px;
-      padding: 26px;
-      box-shadow: 0 8px 24px rgba(18, 52, 90, .09);
-      border: 1px solid #dce8f3;
-      display: flex;
-      flex-direction: column;
-      min-height: 245px;
-    }
-    .card-icon {
-      width: 54px; height: 54px;
-      border-radius: 15px;
-      background: var(--pale);
-      color: var(--blue);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 27px; margin-bottom: 16px;
-    }
-    .card h3 { margin: 0 0 10px; color: var(--navy); font-size: 20px; }
-    .card p { margin: 0; line-height: 1.55; color: var(--muted); }
-    .status {
-      display: inline-block;
-      align-self: flex-start;
-      margin-top: auto;
-      padding: 9px 14px;
-      border-radius: 22px;
-      background: #fff5cf;
-      color: #765b00;
-      font-size: 13px;
-      font-weight: bold;
-      border: 1px solid #f0d77a;
-    }
-    .back-wrap { text-align: center; margin: 32px 0 12px; }
-    .back {
-      display: inline-block;
-      background: var(--blue);
-      color: white;
-      text-decoration: none;
-      padding: 13px 24px;
-      border-radius: 30px;
-      font-weight: bold;
-      transition: background .2s;
-    }
-    .back:hover { background: var(--navy); }
-    footer { text-align: center; color: var(--muted); padding: 20px 15px 30px; font-size: 13px; }
-    @media (max-width: 650px) {
-      .header-inner { align-items: flex-start; }
-      .logo { width: 56px; height: 56px; font-size: 16px; }
-      header h1 { font-size: 23px; }
-      .cards { grid-template-columns: 1fr; }
-      .card { min-height: 220px; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIPORA | SD No. 2 Taman</title>
+<style>
+:root{--navy:#12345a;--blue:#1d5d9b;--yellow:#f4c542;--pale:#eef5fb;--text:#243447;--muted:#66788a;--white:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--text);background:linear-gradient(180deg,#eaf3fb 0%,#f8fbff 100%)}
+header{background:var(--navy);color:var(--white);padding:22px 18px;border-bottom:5px solid var(--yellow)}
+.header-inner{max-width:1000px;margin:auto;display:flex;align-items:center;gap:16px}
+.logo{width:68px;height:68px;border-radius:50%;background:var(--white);color:var(--navy);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px;flex-shrink:0;border:3px solid var(--yellow)}
+header h1{margin:0 0 6px;font-size:28px;letter-spacing:1px}header p{margin:0;color:#e0ebf7;font-size:15px}
+main{max-width:1000px;margin:34px auto;padding:0 18px}.intro{text-align:center;margin-bottom:28px}.intro h2{color:var(--navy);margin:0 0 10px;font-size:25px}.intro p{max-width:680px;margin:auto;line-height:1.6;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.card{background:var(--white);border-radius:18px;padding:26px;box-shadow:0 8px 24px rgba(18,52,90,.09);border:1px solid #dce8f3;display:flex;flex-direction:column;min-height:245px}
+.card-icon{width:54px;height:54px;border-radius:15px;background:var(--pale);color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:27px;margin-bottom:16px}
+.card h3{margin:0 0 10px;color:var(--navy);font-size:20px}.card p{margin:0;line-height:1.55;color:var(--muted)}
+.button{display:inline-block;align-self:flex-start;margin-top:auto;padding:13px 18px;border-radius:28px;background:var(--blue);color:white;text-decoration:none;font-weight:bold;transition:background .2s}.button:hover{background:var(--navy)}
+.back-wrap{text-align:center;margin:32px 0 12px}.back{display:inline-block;background:var(--blue);color:white;text-decoration:none;padding:13px 24px;border-radius:30px;font-weight:bold}.back:hover{background:var(--navy)}
+footer{text-align:center;color:var(--muted);padding:20px 15px 30px;font-size:13px}
+@media(max-width:650px){.header-inner{align-items:flex-start}.logo{width:56px;height:56px;font-size:16px}header h1{font-size:23px}.cards{grid-template-columns:1fr}.card{min-height:220px}}
+</style>
 </head>
 <body>
-  <header>
-    <div class="header-inner">
-      <div class="logo" aria-label="Logo SIPORA">SIPORA</div>
-      <div>
-        <h1>SIPORA</h1>
-        <p>Sistem Informasi Orang Tua SD No. 2 Taman</p>
-      </div>
-    </div>
-  </header>
-
-  <main>
-    <section class="intro">
-      <h2>Selamat Datang di SIPORA</h2>
-      <p>
-        Portal informasi dan komunikasi sekolah dengan orang tua.
-        Bersama kita membangun lingkungan belajar yang aman, nyaman,
-        inklusif, dan mendukung kemajuan peserta didik.
-      </p>
-    </section>
-
-    <section class="cards" aria-label="Layanan SIPORA">
-      <article class="card">
-        <div class="card-icon" aria-hidden="true">💬</div>
-        <h3>Umpan Balik Orang Tua</h3>
-        <p>
-          Ruang untuk menyampaikan saran, masukan, dan apresiasi demi
-          peningkatan mutu layanan pendidikan SD No. 2 Taman.
-        </p>
-        <span class="status">Formulir segera hadir</span>
-      </article>
-
-      <article class="card">
-        <div class="card-icon" aria-hidden="true">🤝</div>
-        <h3>Sahabat DUTA</h3>
-        <p>
-          Kanal komunikasi untuk menyampaikan perhatian atau laporan
-          terkait kenyamanan, keamanan, dan budaya positif di sekolah.
-        </p>
-        <span class="status">Kanal segera hadir</span>
-      </article>
-    </section>
-
-    <div class="back-wrap">
-      <a class="back" href="https://idaayu142953-create.github.io/SIDUTA-SEKOLAH/">
-        ← Kembali ke SIDUTA
-      </a>
-    </div>
-  </main>
-
-  <footer>
-    SD No. 2 Taman · Sistem Informasi Orang Tua · SIPORA
-  </footer>
-</body>
-</html>
+<header><div class="header-inner"><div class="logo" aria-label="Logo SIPORA">SIPORA</div><div><h1>SIPORA</h1><p>Sistem Informasi Orang Tua SD No. 2 Taman</p></div></div></header>
+<main>
+<section class="intro"><h2>Selamat Datang di SIPORA</h2><p>Portal informasi dan komunikasi sekolah dengan orang tua. Bersama kita membangun lingkungan belajar yang aman, nyaman, inklusif, dan mendukung kemajuan peserta didik.</p></section>
+<section class="cards" aria-label="Layanan SIPORA">
+<article class="card"><div class="card-icon" aria-hidden="true">💬</div><h3>Umpan Balik Orang Tua</h3><p>Ruang untuk menyampaikan saran, masukan, dan apresiasi demi peningkatan mutu layanan pendidikan SD No. 2 Taman.</p><a class="button" href="https://docs.google.com/forms/d/10sq2pj8CvUblSoiS5V2go77aWY8uzTVU0RGsU2LkBps/viewform?edit_requested=true#responses" target="_blank" rel="noopener">Buka Form Umpan Balik</a></article>
+<article class="card"><div class="card-icon" aria-hidden="true">🤝</div><h3>Sahabat DUTA</h3><p>Kanal komunikasi untuk menyampaikan perhatian atau laporan terkait kenyamanan, keamanan, dan budaya positif di sekolah.</p><a class="button" href="https://script.google.com/a/macros/admin.sd.belajar.id/s/AKfycbyMgNxSG0tvkdSocSjaTysD3Z1QS_4C5S71sk_46nxjzoEIjPwbMaq0wXYeCjLjggcUxw/exec" target="_blank" rel="noopener">Buka Sahabat DUTA</a></article>
+</section>
+<div class="back-wrap"><a class="back" href="https://idaayu142953-create.github.io/SIDUTA-SEKOLAH/">← Kembali ke SIDUTA</a></div>
+</main>
+<footer>SD No. 2 Taman · Sistem Informasi Orang Tua · SIPORA</footer>
+</body></html>
