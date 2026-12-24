@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Kepala Sekolah | SIDUTA</title>
+<style>
+:root{--navy:#12345a;--blue:#1d5d9b;--yellow:#f4c542;--bg:#f3f6fb;--text:#233347;--muted:#68798b;--white:#fff;--line:#e2e9f1}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text)}
+.topbar{background:var(--navy);color:#fff;border-bottom:4px solid var(--yellow);padding:17px 24px}
+.top-inner{max-width:1150px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:13px}.logo{width:48px;height:48px;border:2px solid var(--yellow);border-radius:14px;background:#fff;color:var(--navy);display:grid;place-items:center;font-weight:900;font-size:14px}
+.brand h1{margin:0;font-size:20px;letter-spacing:.4px}.brand p{margin:4px 0 0;color:#dbe8f5;font-size:12px}
+.home{color:#fff;text-decoration:none;border:1px solid #7892ad;padding:10px 15px;border-radius:10px;font-weight:600;font-size:13px}.home:hover{background:#24476d}
+main{max-width:1150px;margin:34px auto;padding:0 20px}
+.welcome{margin-bottom:30px}.welcome h2{margin:0 0 9px;font-size:28px;color:var(--navy)}.welcome p{margin:0;color:var(--muted);line-height:1.6;font-size:15px}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:0 0 18px}.section-title h3{margin:0;font-size:20px;color:var(--navy)}.section-title span{font-size:12px;color:var(--muted)}
+.menus{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.menu-card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:24px;text-decoration:none;color:inherit;display:flex;gap:16px;align-items:flex-start;min-height:160px;transition:transform .15s,box-shadow .15s}.menu-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(21,50,85,.09);border-color:#c4d6e8}.icon{width:52px;height:52px;flex-shrink:0;border-radius:14px;background:#eaf2fb;color:var(--blue);display:grid;place-items:center;font-size:24px}
+.menu-card h4{margin:3px 0 9px;color:var(--navy);font-size:17px}.menu-card p{margin:0;color:var(--muted);font-size:13px;line-height:1.55}.arrow{display:block;color:var(--blue);font-size:12px;font-weight:700;margin-top:14px}
+.note{margin-top:24px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--yellow);border-radius:12px;padding:17px 20px;color:var(--muted);font-size:13px;line-height:1.6}
+footer{text-align:center;padding:28px;color:var(--muted);font-size:12px}
+@media(max-width:850px){.menus{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.topbar{padding:14px}.brand h1{font-size:17px}.brand p{font-size:11px}.home{padding:9px;font-size:11px}.welcome h2{font-size:23px}.menus{grid-template-columns:1fr}.menu-card{min-height:unset;padding:20px}.section-title{align-items:flex-start;gap:8px}.section-title span{max-width:130px;text-align:right}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="top-inner">
+<div class="brand"><div class="logo">DUTA</div><div><h1>SIDUTA | Dashboard Kepala Sekolah</h1><p>Sistem Informasi Digital DUTA · SD No. 2 Taman</p></div></div>
+<a class="home" href="https://idaayu142953-create.github.io/SIDUTA-SEKOLAH/">← Kembali ke SIDUTA</a>
+</div></header>
+<main>
+<section class="welcome"><h2>Dashboard Manajemen Sekolah</h2><p>Pusat akses supervisi, program, peningkatan mutu, administrasi, dan agenda sekolah.</p></section>
+<div class="section-title"><h3>Menu Manajemen Sekolah</h3><span>Dashboard Kepala Sekolah</span></div>
+<section class="menus">
+<a class="menu-card" href="#"><div class="icon">📋</div><div><h4>Supervisi Akademik</h4><p>Jadwal supervisi, instrumen observasi, catatan, hasil, dan tindak lanjut pembinaan guru.</p><span class="arrow">Buka menu →</span></div></a>
+<a class="menu-card" href="#"><div class="icon">🎯</div><div><h4>Program Sekolah</h4><p>Monitoring dan evaluasi program unggulan serta kegiatan pembiasaan sekolah.</p><span class="arrow">Buka menu →</span></div></a>
+<a class="menu-card" href="#"><div class="icon">🏅</div><div><h4>SPMI & Peningkatan Mutu</h4><p>Pemetaan 8 SNP, Rapor Pendidikan, rencana peningkatan mutu, evaluasi, dan tindak lanjut.</p><span class="arrow">Buka menu →</span></div></a>
+<a class="menu-card" href="SIDUTA_SIPORA.html"><div class="icon">💬</div><div><h4>SIPORA</h4><p>Akses umpan balik orang tua dan kanal Sahabat DUTA untuk komunikasi sekolah.</p><span class="arrow">Buka layanan →</span></div></a>
+<a class="menu-card" href="#"><div class="icon">📁</div><div><h4>Administrasi & Arsip</h4><p>Dokumen perencanaan, surat, SK, notulen, dan arsip digital sekolah.</p><span class="arrow">Buka menu →</span></div></a>
+<a class="menu-card" href="#"><div class="icon">🗓️</div><div><h4>Kalender & Agenda</h4><p>Agenda sekolah, rapat, kegiatan, supervisi, dan tenggat administrasi.</p><span class="arrow">Buka menu →</span></div></a>
+</section>
+<div class="note"><strong>Catatan:</strong> Menu selain SIPORA saat ini merupakan rancangan tampilan. Tautan dapat ditambahkan saat layanan atau dokumen digital terkait sudah tersedia.</div>
+</main>
+<footer>SIDUTA · SD No. 2 Taman · Dashboard Kepala Sekolah</footer>
+</body>
+</html>
