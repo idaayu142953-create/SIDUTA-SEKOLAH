@@ -44,6 +44,9 @@ footer{background:var(--navy);color:#fff;padding:22px 24px;text-align:center;fon
     <a class="brand" href="#" aria-label="Beranda SIDUTA">
       <div class="logo">2</div><div>ADMIN<br>SD NO. 2 TAMAN<small>Sistem Informasi Digital Dua Taman</small></div>
     </a>
+    <nav id="nav">
+      <a href="#beranda">Beranda</a><a href="#layanan">Layanan Digital</a><a href="#tentang">Tentang Portal</a><a href="#kontak">Kontak</a>
+    </nav>
     <div style="display:flex;gap:9px;align-items:center"><button class="btn btn-yellow nav-login" onclick="openSettings()">⚙ Atur Tautan</button><button class="menu-toggle" onclick="toggleMenu()" aria-label="Buka menu">☰</button></div>
   </div>
 </header>
@@ -52,6 +55,7 @@ footer{background:var(--navy);color:#fff;padding:22px 24px;text-align:center;fon
     <div class="eyebrow">Sistem Informasi Digital Dua Taman • SD No. 2 Taman</div>
     <h1>SIDUTA<br><span>Sistem Informasi Digital Dua Taman</span></h1>
     <p class="tagline">Pusat akses seluruh layanan digital sekolah</p>
+    <div class="hero-actions"><a class="btn btn-blue" href="#layanan">Jelajahi Layanan <span>→</span></a><a class="btn btn-outline" href="#tentang">Tentang Portal</a></div>
   </section>
   <section id="layanan">
     <div class="section-head"><div><h2>Layanan Utama</h2><p>Pilih layanan digital yang ingin diakses.</p></div></div>
@@ -62,10 +66,20 @@ footer{background:var(--navy);color:#fff;padding:22px 24px;text-align:center;fon
       <a class="card" href="siduta_dashboard_perangkat_guru.html" data-link="guru">
         <div class="card-icon c2">▣</div><h3>Perangkat Guru</h3><p>Akses perangkat pembelajaran dan administrasi guru melalui tautan masing-masing.</p><div class="go">Buka perangkat guru <span>→</span></div>
       </a>
-      <a class="card" href="#" data-link="dashboard" onclick="goLink(event,'dashboard')">
+      <a class="card" href="siduta_dashboard_perangkat_guru.html">
+        <div class="card-icon c2">♙</div><h3>Guru &amp; Pegawai</h3><p>Akses langsung dashboard Guru &amp; Pegawai dan perangkat pembelajaran.</p><div class="go">Buka layanan Guru &amp; Pegawai <span>→</span></div>
+      </a>
+      <a class="card" href="#" data-link="sipora" onclick="goLink(event,'sipora')">
+        <div class="card-icon c3">♧</div><h3>SIPORA</h3><p>Sistem Informasi Orang Tua: informasi, komunikasi, dan aspirasi keluarga sekolah.</p><div class="go">Buka SIPORA <span>→</span></div>
+      </a>
+      <a class="card" href="dashboard-kepala-sekolah.html" data-link="dashboard">
         <div class="card-icon c4">▥</div><h3>Dashboard Kepala Sekolah</h3><p>Monitoring, evaluasi, laporan, dan capaian program sekolah.</p><div class="go">Buka dashboard <span>→</span></div>
       </a>
     </div>
+  </section>
+  <section id="tentang">
+    <div class="section-head"><div><h2>Portal yang Terintegrasi</h2><p>Satu pintu untuk berbagai layanan digital sekolah.</p></div></div>
+    <div class="features"><div class="feature"><span>◎</span> Terintegrasi</div><div class="feature"><span>↗</span> Mudah diakses</div><div class="feature"><span>✎</span> Dikelola mandiri</div><div class="feature"><span>✓</span> Akses terarah</div></div>
   </section>
 </main>
 <footer id="kontak"><strong>ADMIN SD No. 2 TAMAN</strong><div class="footnote">Sistem Informasi Digital Dua Taman • Pusat akses seluruh layanan digital sekolah</div></footer>
@@ -76,13 +90,14 @@ footer{background:var(--navy);color:#fff;padding:22px 24px;text-align:center;fon
     <p>Masukkan URL layanan yang sudah tersedia. Pengaturan ini tersimpan di browser/perangkat ini untuk prototipe awal.</p>
     <label for="urlAdministrasi">Administrasi Sekolah</label><input id="urlAdministrasi" type="url" placeholder="https://s.id/...">
     <label for="urlGuru">Perangkat Guru</label><input id="urlGuru" type="url" placeholder="https://s.id/... atau halaman direktori">
+    <label for="urlSipora">SIPORA</label><input id="urlSipora" type="url" placeholder="https://...">
     <label for="urlDashboard">Dashboard Kepala Sekolah</label><input id="urlDashboard" type="url" placeholder="https://...">
     <p class="hint">Catatan: fitur pengaturan ini belum memakai login admin atau database bersama. Untuk versi produksi, tautan perlu dikelola melalui akun admin dan database online.</p>
     <div class="modal-actions"><button class="btn btn-outline" onclick="closeSettings()">Batal</button><button class="btn btn-yellow" onclick="saveSettings()">Simpan Tautan</button></div>
   </div>
 </div>
 <script>
-const keys={administrasi:'urlAdministrasi',guru:'urlGuru',dashboard:'urlDashboard'};
+const keys={administrasi:'urlAdministrasi',guru:'urlGuru',sipora:'urlSipora',dashboard:'urlDashboard'};
 function getUrl(key){return localStorage.getItem('siduta_'+key)||(key==='administrasi'?'https://s.id/ADMIN2TMN':'')}
 function goLink(e,key){e.preventDefault();const url=getUrl(key);if(url){window.open(url,'_blank','noopener');}else{openSettings();alert('Tautan layanan belum diatur. Silakan masukkan URL terlebih dahulu.');}}
 function openSettings(){Object.entries(keys).forEach(([k,id])=>document.getElementById(id).value=getUrl(k));document.getElementById('settingsModal').style.display='flex'}
